@@ -11,9 +11,19 @@ const page = () => {
       <div className="mt-20 space-y-7">
         <h3>Featured Events</h3>
         <ul className="events">
-          {events.map((event) => (
+          {/* {events.map((event) => ( */}
+          {events.map((event, idx) => (
             <li key={event.title}>
-              <EventCard {...event}/>
+              {/* <EventCard {...event}/> */}
+              <EventCard
+                {...event}
+                href={
+                  idx === 0 ? '/docs/NextjsReactTailwind.md' :
+                  idx === 1 ? '/docs/ReduxandRtk.md' :
+                  idx === 2 ? '/docs/ShadcnHookZod.md' :
+                  undefined
+                }
+              />
             </li>
             ))}
         </ul>
